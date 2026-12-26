@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "limbbylimb",
+  "version": "${version}",
+  "name": "Limb by Limb",
+  "description": "Limb by Limb: realistic dismemberment. Grab a player, tear off the limb you pick, and fight on with what is left. Unofficial Fabric 1.21.11 port of the mod by sh4de0.",
+  "authors": ["sh4de0 (original mod)", "Azio (1.21.11 port)"],
+  "license": "LGPL-3.0-only",
+  "icon": "assets/limbbylimb/icon.png",
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/limb-by-limb",
+    "sources": "https://github.com/sh4de0/limb-by-limb"
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fr.limbbylimb.platform.fabric.LimbByLimbFabric"],
+    "client": ["fr.limbbylimb.platform.fabric.LimbByLimbFabricClient"]
+  },
+  "mixins": ["limbbylimb.mixins.json", "limbbylimb-mc26.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
