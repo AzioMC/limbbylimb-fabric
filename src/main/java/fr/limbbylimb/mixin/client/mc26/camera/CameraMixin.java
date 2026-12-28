@@ -1,5 +1,6 @@
 package fr.limbbylimb.mixin.client.mc26.camera;
 
+import fr.limbbylimb.client.body.mc26.FirstPersonBody;
 import fr.limbbylimb.client.camera.VictimCamera;
 import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
@@ -14,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Client side: once vanilla has placed the camera, while a player watches their own head torn off
  * ({@link VictimCamera}), it is put where that says (the view being detached).
- * (1.21.11 port: the first-person-body part of the original is left out for now.)
  */
 @Mixin(Camera.class)
 public abstract class CameraMixin {
@@ -28,12 +28,18 @@ public abstract class CameraMixin {
     @Shadow
     public abstract Entity entity();
 
+    @Shadow
+    public abstract boolean isDetached();
+
     @Inject(method = "setup", at = @At("TAIL"))
     private void limbbylimb$victimCamera(Level level, Entity entity, boolean detached, boolean mirrored, float partialTick, CallbackInfo ci) {
         VictimCamera.Shot shot = VictimCamera.shot(entity(), partialTick);
         if (shot != null) {
             setPosition(shot.position());
             setRotation(shot.yaw(), shot.pitch());
+            return;
         }
+        Vec3 heldEyes = isDetached() ? null : FirstPersonBody.heldEyes(entity(), partialTick);
+        if (heldEyes != null) setPosition(heldEyes);
     }
 }
