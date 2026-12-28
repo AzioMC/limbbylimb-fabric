@@ -25,8 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class HiddenBodyMixin {
 
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
-    private void limbbylimb$splitBody(Entity entity, Frustum frustum, double x, double y, double z, float partialTick,
-                                      CallbackInfoReturnable<Boolean> cir) {
+    private void limbbylimb$splitBody(Entity entity, Frustum frustum, double x, double y, double z, CallbackInfoReturnable<Boolean> cir) {
         limbbylimb$corpse(entity, frustum, x, y, z, cir);
     }
 
